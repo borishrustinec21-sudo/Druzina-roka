@@ -1,0 +1,275 @@
+import Image from "next/image";
+import Link from "next/link";
+// import '../globals.css'
+
+export default function History() {
+  return (
+    <div className="[&_p]:border-dotted [&_p]:border-s-2  [&_p]:pl-2 [&_p]:border-slsk-orange">
+        <div>
+        <h3>Družina roka 2025<br /></h3>
+
+        <p className="text">Tohtoročnou témou boli olympijské hry. Počas zahajovacieho rituálu však zhasol Olympijský oheň a tak
+            sa hry museli odložiť, kým sa ho opäť podarí získať. Šesť najlepších družín, ktorým sa z 30 tímov podarilo dostať do
+            Olympijskej dediny čakala ďalšia skúška. Od boha Dia museli získať oheň. Cez mnohé prekážky a ukážky tímovej
+            spolupráce sa nakoniec titul Družina roka 2025 podarilo získať družine Plamienky z 2. zboru Dlhých mačiek z Trnavy.
+        </p>
+        <p className="note"><img src="skauting-druzina-roka-2025.jpg" width="650" /></p>
+        <h3>Tip<br /></h3>
+        <p className="text">Prečítajte si článok o tom, aká bola Družina roka 2025 <a
+            href="https://skaut.sk/archiv/35013/skaut-leto-2025/" target="_blank">v letnom čísle časopisu Skaut.
+            </a></p>
+        </div>
+
+
+        <div className="txt t1">
+        <h3>Zvyšok sa objaví...<br /></h3>
+        <br />
+        <br />
+        </div>
+
+
+        <div className="txt t1">
+        <h3>Družina roka 2024<br/></h3>
+
+        <p className="text">V tomto roku sme hľadali s�dr�n� a nekonfliktn� rodinu, ktor� by prevzala miesto l�dra tajnej organiz�cie. Na t�to poz�ciu sa prihl�silo dokopy 32 rod�n, z ktor�ch sa 6 najlep��ch dostalo do fin�le. Tam sa stretlo sa s veden�m tejto tajnej organiz�cie, pred ktor�m museli preuk�za� v�etok svoj um, t�mov� spolupr�cu, rodinn�ho ducha a jednotu. Na miesto l�dra sa v�ak mohla dosta� iba jedna, a t� si domov odniesla aj titul Dru�ina roka 2024. Bola to dru�ina <b>Kaktusky</b> zo 117. zboru sv. Franti�ka z Assisi.</p>
+        <p className="note"><img src="https://www.skaut.sk/wp-content/uploads/2024/07/skaut-dr-2024-finale-mahut-4.jpg" width="650" /></p>
+        <p className="note"><iframe width="650" height="366" src="https://www.youtube-nocookie.com/embed/OudUjyfaCWk?rel=0&amp;showinfo=0"></iframe></p>
+        <h3>Tip<br/></h3>
+        <p className="text">Prečítajte si článok o výťaznej družine a ročníku 2024 - <a href="https://www.skaut.sk/akcia/32769/napinavy-suboj-kaktusky-si-vydobyli-prvenstvo/" target="_blank">Nap�nav� s�boj: Kaktusky si vydobili prvenstvo</a></p>
+        </div>
+
+
+
+
+        <div className="txt t1">
+        <h3>Dru�ina roka 2023<br/></h3>
+
+        <p className="text">Tento rovnako nás zaviedol do neprebádaných kútov vesmíru, po ktor�ch mal� chlapec cestoval a h�adal �aro priate�stva a svojej �tulnej malej plan�ty, ktor� mu bola domovom. Dokopy sa do s��a�e zapojilo 41 dru��n, ktor� sa vydali na cestu s mal�m chlapcom. Titul Dru�ina roka mohla z�ska� len jedna. </p>
+        <p className="text">V�azmi u� 15.-teho rovnakoa tejto s��a�e sa stali <b>Je�kovia v pohode</b> zo 64. zboru �tefana Kluberta v Levo�i.</p>
+        <p className="note"><img src="https://www.skaut.sk/wp-content/uploads/2023/06/skaut-program-druzina-roka-jezkovia.jpg" width="650" /></p>
+        <p className="note"><iframe width="650" height="366" src="https://www.youtube-nocookie.com/embed/8JNgT9BH3kk?rel=0&amp;showinfo=0"></iframe></p>
+        <h3>Tip<br/></h3>
+        <p className="text">T�mto �l�nkom sa ozn�mili v�sledky Dru�iny roka 2023 - <a href="https://www.skaut.sk/program/31588/vitazmi-druziny-roka-2023-su/" target="_blank">V�azmi Dru�iny roka 2023 s��</a>.</p>
+        </div>
+
+
+
+
+        <div className="txt t1">
+        <h3>Dru�ina roka 2022<br/></h3>
+
+        <p className="text">Jeden z posledn�ch v�kendov �kolsk�ho roka bol venovan� fin�le Dru�iny roka, kde sme u� po 14. kr�t spoznali v�azn� dru�inu. Titul Dru�ina roka 2022 si tento rok odniesla dru�ina Medvede zo 45. zboru Posledn�ho spojenectva Ve�k� Z�lu�ie. Je to prv� v�azn� chlap�ensk� dru�ina po �iestich rokoch. GRATULUJEME!</p>
+        <p className="note"><img src="https://www.skaut.sk/wp-content/uploads/2022/06/DR_22-medvede.jpg" width="650" /></p>
+        <p className="note"><iframe width="650" height="366" src="https://www.youtube-nocookie.com/embed/DiWdD5w1lF4?rel=0&amp;showinfo=0"></iframe></p>
+
+        <h3>Tip<br/></h3>
+        <p className="text">T�mto �l�nkom sa ozn�mili svetu v�azi - <a href="https://www.skaut.sk/skauting/30777/spoznali-sme-druzinu-roka-2022/" target="_blank">Spoznali sme Dru�inu roka 2022</a>.</p>
+        </div>
+
+
+
+
+
+
+        <div className="txt t1">
+        <h3>Dru�ina roka 2021<br/></h3>
+
+        <p className="text">�al�� rovnako Dru�iny roka nás po ro�nej pauze od fin�lov�ho v�kendu zaviedol do z�kut� vesmíru, na jeho nepreb�dan� miesta a k znameniam skryt�ch vo hviezdach. Dokopy sa do s��a�e zapojilo 37 dru��n z cel�ho Slovenska, ktor� mali mo�nos� nazrie� do nezn�mych kon��n galaxie, vytvori� vlastn� skafander �i navrhn�� biznis pl�n vesm�rnej agent�ry.</p>
+        <p className="text">Do samotn�ho fin�lov�ho v�kendu pln�ho dobrodru�n�ch z�itkov a ne�akan�ch aktiv�t sa zo v�etk�ch dru��n prebojovalo �es� naj�spe�nej��ch, av�ak titul Dru�ina roka 2021 si odniesla len jedna. Bola to dru�ina <b>Svetlu�ky, zo 78. zboru Tatransk� Orli, z Popradu</b>.</p>
+        <p className="note"><img src="https://www.skaut.sk/wp-content/uploads/2021/07/skaut-dr2021-vitazna-druzina-svetlusky_ambroz.jpg" width="650" /></p>
+
+        <h3>Tip<br/></h3>
+        <p className="text">T�mto �l�nkom sa ozn�mili svetu v�azi - <a href="https://www.skaut.sk/skauting/30084/aka-bola-druzina-roka-2021/" target="_blank">Ak� bola Dru�ina roka 2021</a>.</p>
+        </div>
+
+
+        <div className="txt t1">
+        <h3>Dru�ina roka 2020<br/></h3>
+
+        <p className="text">U� 12. rovnako celoslovenskej dru�inovej s��a�e sa niesol v tajomnej atmosf�re m�tick�ch pr�er, bytost� a legiend, o ktor�ch existencii sa u� dlho ved� diskusie a zanieten� h�ada�i prich�dzaj� s nov�mi d�kazmi o tom, �e napr�klad Yeti, pr�era z jazera Loch Ness, Chupacabra alebo Jersey devil s� naozaj medzi nami. Presne v tomto duchu sa niesli 4 online kol�, na ktor� si tr�flo 48 dru��n a z ktor�ch nakoniec vzi�lo aj kone�n� poradie tohto rovnakoa.</p>
+        <p className="text">Pl�novan� fin�le sa nakoniec, bohu�ia�, neuskuto�nilo, no okrem teoretick�ch �loh z online k�l sme dru�iny preverili aj prakticky, a to pomocou To-do listu, ktor� bol otvoren� e�te aj na jese�, kedy mali dru�iny druh� �ancu zabojova� o body a uk�za� n�m svoju �ikovnos�, kreativitu a zru�nosti.</p>
+        <p className="note"><img src="https://www.skaut.sk/wp-content/uploads/2021/02/skaut-dr2020-druzina-bystrolamandry.jpg" width="650" /></p>
+
+        <h3>Tip<br/></h3>
+        <p className="text">článok, ktor� pote�il najlep�ie dru�iny - <a href="https://www.skaut.sk/skauting/29778/netradicna-druzina-roka-2020-vyhlasenie-vysledkov/" target="_blank">Netradi�n� Dru�ina roka 2020 � vyhl�senie v�sledkov!</a>.</p>
+        </div>
+
+
+        <div className="txt t1">
+        <h3>Dru�ina roka 2019<br/></h3>
+
+        <p className="text">Druh� m�jov� nede�u roku 2019 sa v hustej rannej hmle v Mal�ch Karpatoch ne�aleko hradu Korl�tko skon�il fin�lov� v�kend �al�ej celoslovenskej medzidru�inovej s��a�e, aby sme spoznali u� jedenástu v�azn� dru�inu, ktor� si domov odniesla titul Dru�ina roka 2019. Tentokr�t najlep�ie zvl�dla ne�ahk� �lohy, nástrahy po�asia a preletela dobrodru�n�m v�kendom dru�ina Sovi�iek zo 45. zboru Posledn�ho spojenectva z Ve�k�ho Z�lu�ia.</p>
+
+        <p className="note"><img src="https://www.skaut.sk/wp-content/uploads/2019/05/skauting-dr2019-sovicky-1-suvak.jpg" width="650" /></p>
+        <p className="note"><img src="https://www.skaut.sk/wp-content/uploads/2019/06/skaut-foto-druzina-roka-2019_ambroz_16.jpg" width="650" /></p>
+
+        <h3>Tip<br/></h3>
+        <p className="text">článok, ktor� pote�il najlep�ie dru�iny - <a href="https://www.skaut.sk/skauting/28295/pozname-finalistov-druziny-roka-2019/" target="_blank">Pozn�me finalistov Dru�iny roka 2019</a>.</p>
+        <p className="text">T�mto �l�nkom sa ozn�mili svetu v�azky - <a href="https://www.skaut.sk/skauting/28333/vitazkami-druziny-roka-2019-su-sovicky-z-velkeho-zaluzia/" target="_blank">V�azkami Dru�iny roka 2019 s� Sovi�ky z Ve�k�ho Z�lu�ia</a>.</p>
+        </div>
+
+
+        <div className="txt t1">
+        <h3>Dru�ina roka 2018<br/></h3>
+
+        <p className="text">Od prvej celoslovenskej s��a�e s n�zvom Dru�ina roka ubehlo u� desa� rokov a tak m�me za sebou fin�le jubilejn�ho rovnakoa. Po�as v�kendu sa v okol� Hornej S��e stretlo �es� diev�ensk� skautsk�ch dru��n, aby sme sa v nede�u ve�er prostredn�ctvom �iv�ho prenosu zo sl�vnostn�ho oscarov�ho galave�era dozvedeli meno dru�iny, ktor� prevezme v�azn� �tafetu od Svetlu�iek z Popradu, ktor� vyhrali minul� rok.</p>
+
+        <p className="text">Cesta do fin�le nebola jednoduch�. Na presne 50 dru��n, ktor� sa do s��a�e zapojili, �akali tri online kol�, kde bola v�dy pre s��a�iacich pripraven� sada 20 n�ro�n�ch �loh. Tie sa ich sna�ili preveri� po v�etk�ch str�nkach a �estica, ktor� si s nimi poradila najlep�ie, sa nakoniec stretla po�as pred�en�ho v�kendu 27. a� 30. apr�la v �ivom fin�le.</p>
+
+        <p className="note"><img src="https://www.skaut.sk/wp-content/uploads/2018/05/skaut-sk-dr18-finale-punto-03.jpg" width="650" /></p>
+        <p className="note"><img src="https://www.skaut.sk/wp-content/uploads/2018/05/skaut-sk-dr18-finale-punto-01.jpg" width="650" /></p>
+        {/* <p className="note"><iframe style="border: none; overflow: hidden;" src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fskaut.sk%2Fvideos%2F10156298110474709%2F&amp;show_text=0&amp;width=650" width="650" height="370"  scrolling="no" allowfullscreen="allowfullscreen"><span style="display: inline-block; width: 0px; overflow: hidden; line-height: 0;" data-mce-type="bookmark" className="mce_SELRES_start">?</span></iframe></p> */}
+
+        <h3>Tip<br/></h3>
+        <p className="text">článok, ktor� pote�il najlep�ie dru�iny - <a href="https://www.skaut.sk/skauting/27260/pozname-finalistov-druziny-roka-2018/" target="_blank">Pozn�me finalistov Dru�iny roka 2018</a>.</p>
+        <p className="text">T�mto �l�nkom sa ozn�mili svetu v�azky - <a href="https://www.skaut.sk/skauting/27349/vitazkami-druziny-roka-2018-su-zebry-z-bratislavy/" target="_blank">V�azkami Dru�iny roka 2018 s� Zebry z Bratislavy</a>.</p>
+        </div>
+
+
+
+        <div className="txt t1">
+        <h3>Dru�ina roka 2017<br/></h3>
+
+        <p className="text">M�me za sebou fascinuj�ce fin�le u� 9. rovnakoa celoslovenskej medzidru�inovej s��a�e s n�zvom Dru�ina roka. Po�as fin�lov�ho v�kendu sa v okol� Hornej S��e stretlo �es� diev�ensk� skautsk�ch dru��n, aby sme sa v nede�u predpoludn�m dozvedeli meno dru�iny, ktor� prevezme v�azn� �tafetu od Divo�ienok, ktor� vyhrali minul� rok.</p>
+
+        <p className="note"><img src="https://www.skaut.sk/wp-content/uploads/2017/04/skaut-sk_2017-04-30_dr17-punto-10.jpg" width="650" /></p>
+        <p className="note"><img src="https://www.skaut.sk/wp-content/uploads/2017/04/skaut-sk_2017-04-30_dr17-punto-2.jpg" width="650" /></p>
+
+        <h3>Tip<br/></h3>
+        <p className="text">článok, ktor� pote�il najlep�ie dru�iny - <a href="https://www.skaut.sk/skauting/25818/druzina-roka-2017-pozna-svojich-finalistov/" target="_blank">Dru�ina roka 2017 pozn� svojich finalistov</a>.</p>
+        <p className="text">článok o fin�lovej �estke dru��n - <a href="https://www.skaut.sk/skauting/25947/finalova-sestka-druziny-roka-je-uz-pripravena/" target="_blank">Fin�lov� �estka Dru�iny roka je u� pripraven�</a>.</p>
+        <p className="text">T�mto �l�nkom sa ozn�mili svetu v�azky - <a href="https://www.skaut.sk/skauting/25955/vitazkami-druziny-roka-2017-su-svetlusky-z-popradu/" target="_blank">Dru�inou roka 2017 s� Svetlu�ky z Popradu</a>.</p>
+        </div>
+
+
+        <div className="txt t1">
+        <h3>Dru�ina roka 2016<br/></h3>
+
+        <p className="text">M�me za sebou fin�le 8. rovnakoa celoslovenskej medzidru�inovej s��a�e s n�zvom Dru�ina roka s t�mou "Misia Zem". Jej v�azkami sa stali Divo�ienky z 1. zboru Baden-Powella z Bratislavy. Gratulujeme!</p>
+
+        <p className="note"><img src="https://www.skaut.sk/wp-content/uploads/2016/06/skaut-dr2016-finale-prve-info-divozienky.jpg" width="650" /></p>
+        <p className="note"><img src="https://www.skaut.sk/wp-content/uploads/2016/06/skaut-dr2016-finale-prve-info-spolocna.jpg" width="650" /></p>
+
+        <h3>Tip<br/></h3>
+        <p className="text">článok, ktor� pote�il najlep�ie dru�iny - <a href="https://www.skaut.sk/skauting/24762/do-finale-druziny-roka-2016-sa-dostali-druziny-skautiek/" target="_blank">Do fin�le Dru�iny roka 2016 sa dostali dru�iny skautiek!</a>.</p>
+        <p className="text">T�mto �l�nkom sa ozn�mili svetu v�azky - <a href="https://www.skaut.sk/skauting/24831/druzinou-roka-2016-su-divozienky-z-bratislavy/" target="_blank">Dru�inou roka 2016 s� Divo�ienky z Bratislavy</a>.</p>
+        <p className="text">A takto priniesli Divo�ienky Betlehemsk� svetlo - <a href="https://www.skaut.sk/skauting/25379/betlehemske-svetlo-slovensku-uz-27-krat/" target="_blank">Betlehemsk� svetlo bolo na Slovensku u� 27. kr�t</a>.</p>
+        </div>
+
+
+        <div className="txt t1">
+        <h3>Dru�ina roka 2015<br/></h3>
+
+        <p className="text">Po�as fin�lov�ho v�kendu v roku 2015 sa zo �iestich postupuj�cich dru��n, ktor� najlep�ie zvl�dli tri online kol�, stala najlep�ou chlap�ensk� dru�ina s n�zvom �ierni vlci z 3. zboru Ani�ky a Bo�ivoja Uhrov�ch z Ke�marku.</p>
+
+        <p className="note"><iframe width="650" height="366" src="https://www.youtube-nocookie.com/embed/zOTEfzwqw-c?rel=0&amp;showinfo=0"></iframe></p>
+        <p className="note"><img src="https://www.skaut.sk/wp-content/uploads/2015/05/skaut-dr2015-punto-2.jpg" width="650" /></p>
+
+        <h3>Tip<br/></h3>
+        <p className="text">článok, ktor� pote�il najlep�ie dru�iny - <a href="https://www.skaut.sk/skauting/7601/sest-druzin-ktore-postupuju-do-finale-druziny-roka-2015/" target="_blank">�es� dru��n, ktor� postupuj� do fin�le Dru�iny roka 2015</a>.</p>
+        <p className="text">T�mto �l�nkom sa ozn�mili svetu v�azi - <a href="https://www.skaut.sk/skauting/7638/druzinou-roka-2015-su-cierni-vlci-z-kezmarku/" target="_blank">Dru�inou roka 2015 s� �ierni vlci z Ke�marku</a>.</p>
+        </div>
+
+
+
+
+        <div className="txt t1">
+        <h3>Dru�ina roka 2014<br/></h3>
+
+        <p className="text">V m�ji 2014 sme v�m predstavili v�azn� dru�inu celoslovenskej s��a�e Dru�ina roka 2014. Po�as fin�lov�ho v�kendu sa zo �iestich postupuj�cich dru��n, ktor� najlep�ie zvl�dli tri online kol�, stala najlep�ou diev�ensk� dru�ina s n�zvom Ove�ky z 99. zboru zo �iliny.</p>
+
+        <p className="note"><iframe width="650" height="366" src="https://www.youtube-nocookie.com/embed/DzF2P3kwxd4?rel=0&amp;showinfo=0"></iframe></p>
+
+        <h3>Tip<br/></h3>
+        <p className="text">článok, ktor� pote�il najlep�ie dru�iny - <a href="https://www.skaut.sk/skauting/6155/do-finale-druziny-roka-2014-postupuje-6-druzin/" target="_blank">Do fin�le Dru�iny roka 2014 postupuje 6 dru��n</a>.</p>
+        <p className="text">článok a fotogal�ria o v�azn�ch Ove�k�ch - <a href="Dru�inou roka 2014 s� Ove�ky zo �iliny" target="_blank">Dru�inou roka 2014 s� Ove�ky zo �iliny</a>.</p>
+        </div>
+
+
+
+        <div className="txt t1">
+        <h3>Dru�ina roka 2013<br/></h3>
+
+        <p className="text">Ma� dobr� dru�inu je sn�� snom ka�d�ho radcu, �i radkyne. Dopracova� sa v�ak k tak�muto �spe�n�mu stavu stoj� mnoho n�mahy a neust�leho zlep�ovania sa. Aj v roku 2013 sme si mohli op� poveda�, �e nieko�ko tak�chto dru��n tu m�me.</p>
+
+        <p className="note"><img src="https://skaut.sk/wp-content/uploads/skaut-sk-dr2013-70.jpg" width="650" /></p>
+
+        <h3>Tip<br/></h3>
+        <p className="text">článok, ktor� pote�il najlep�ie dru�iny - <a href="https://skaut.sk/skauting/5036/do-finale-druziny-roka-2013-postupuje-7-druzin/" target="_blank">Do fin�le Dru�iny roka 2013 postupuje 7 dru��n</a>.</p>
+        <p className="text">Odpor��ame aj článok s fotogal�riou <a href="https://skaut.sk/foto/5076/druzina-roka-2013-sedem-druzin-opat-ukazalo-svoju-kvalitu/" target="_blank">Dru�ina roka 2013: Sedem dru��n op� uk�zalo svoju kvalitu</a></p>
+        </div>
+
+
+
+        <div className="txt t1">
+        <h3>Dru�ina roka 2012<br/></h3>
+
+        <p className="text">Po�as posledn�ho m�jov�ho v�kendu sa u� klasicky v Dolnom Kub�ne uskuto�nilo fin�le najv��ej medzidru�inovej s��a�e. Fin�le u� �tvrt�ho rovnakoa Dru�iny roka 2012. Tri dni, sedem dru��n, viac ako tridsa� �loh a nekone�n� mno�stvo z�itkov.</p>
+        <p className="text">To, na �o sme v�etci zvedav� je tu. �raduj�cu najlep�iu dru�inu z roku 2011, dru�inu Bobrov z Doln�ho Kub�ne vystriedala posledn� m�jov� nede�u dru�ina nov�. Z prvej postupovej prie�ky do fin�lov�ho kola a celkov�m po�tom 37 z�skan�ch bodov sa novou dru�inou roka 2012 stali� Tramtarar� �ajky z 25. zboru Vodop�d zo �iliny. Dru�ina, ktor� rovnako ako Bobri vyhrala a� na tret� kr�t, �o sa dostala do fin�le.</p>
+
+        <p className="note"><object width="650" height="360"><param name="movie" value="https://www.youtube.com/v/n8V5uQ67Dqs?version=3&amp;hl=sk_SK&amp;rel=0"></param><param name="allowFullScreen" value="true"></param><param name="allowscriptaccess" value="always"></param><embed src="https://www.youtube.com/v/n8V5uQ67Dqs?version=3&amp;hl=sk_SK&amp;rel=0" type="application/x-shockwave-flash" width="650" height="360" ></embed></object></p>
+
+        <h3>Tip<br/></h3>
+        <p className="text">Pozrite článok v ktorom sme ozn�mili postupuj�cich sedem dru��n - <a href="https://skaut.sk/skauting/3780/dr2012-najlepsia-sedmicka-sa-stretne-vo-finale/" target="_blank">Najlep�ia sedmi�ka sa stretne vo fin�le</a>.</p>
+        <p className="text">Takto nejako to vyzeralo po prvom fin�lovom dni - <a href="httsp://skaut.sk/skauting/3803/druzina-roka-2012-po-prvom-dni/" target="_blank">Dru�ina roka 2012 po prvom dni</a>.</p>
+        <p className="text">O v�sledkoch Dru�iny roka 2012 informoval článok <a href="https://skaut.sk/skauting/3809/na-slovensku-mame-7-perfektnych-druzin/" target="_blank">Na Slovensku m�me 7 perfektn�ch dru��n</a>.</p>
+        <p className="text">Prečítajte si <a href="skaut.sk/rozhovor/3852/rozhovor-s-vitazkami-druziny-roka-2012/" target="_blank">Rozhovor s v�azkami Dru�iny roka 2012</a>.</p>
+        <p className="text">Odpor��ame aj fotogal�riu <a href="https://skaut.sk/foto/3913/aka-bola-druzina-roka-2012-uzasna/" target="_blank">Ak� bola Dru�ina roka 2012? ڞasn�!</a></p>
+        </div>
+
+        <div className="txt t1">
+
+        <h3>Dru�ina roka 2011<br/></h3>
+
+        <p className="text">Posledn� m�jov� v�kend sa v Dolnom Kub�ne uskuto�nilo fin�le tretieho rovnakoa celoslovenskej medzidru�inovej s��a�e Dru�ina roka 2011. Konkurencia bola ve�k�, no vyhra� mohla len jedna dru�ina.</p>
+        <p className="text">Po Jastraboch z Jastrabej, HA-HA-HA z Bratislavy sa Dru�inou roka stali Bobri z 53. zboru z Doln�ho Kub�na. Dom�cej družine sa tak podarilo z�ska� tento prest�ny a uzn�van� titul na tret� kr�t, ke� ako jedin� sa z��astnili zatia� v�etk�ch troch rovnakoov. Po tre�ou a �tvrtom mieste bolo na�ase vyhra�, �o sa im nakoniec aj podarilo. Pozrite si rozhovor s Dru�inou roka 2011.</p>
+
+        <p className="note"><object width="650" height="360"><param name="movie" value="https://www.youtube.com/v/yiQ_KKzg8r8?version=3&amp;hl=sk_SK&amp;rel=0"></param><param name="allowFullScreen" value="true"></param><param name="allowscriptaccess" value="always"></param><embed src="https://www.youtube.com/v/yiQ_KKzg8r8?version=3&amp;hl=sk_SK&amp;rel=0" type="application/x-shockwave-flash" width="650" height="360" ></embed></object></p>
+
+        <h3>Tip<br/></h3>
+        <p className="text">Pozrite si fotografie v �l�nku <a href="https://skaut.sk/skauting/922/pozname-vitazov-druziny-roka-2011/" target="_blank">Pozn�me v�azov Dru�iny roka 2011</a>.</p>
+        <p className="text">Odpor��ame aj článok <a href="https://skaut.sk/akcia/1016/vikend-na-mokradi-preco-nie-ako-bonus-mozeme-este-vyhrat/" target="_blank">"V�kend na Mokradi? Pre�o nie? Ako bonus m��eme e�te vyhra�..."</a>, kde n�jdete mno�stvo fotografi� a vide�.</p>
+        </div>
+
+
+        <div className="txt t1">
+        <h3>Dru�ina roka 2010<br/></h3>
+
+        <p className="text">Spomedzi �tyridsiatich dru��n sa dostali a� do fin�lov�ho v�beru siedmych najlep��ch. Na Oravu pri�li z Bratislavy a uk�zali �o v nich je. Umiestnili sa na prvom mieste. Volaj� sa HA-HA-HA.</p>
+
+        <p className="note"><object width="650" height="360"><param name="movie" value="https://www.youtube.com/v/tnwBHjOuWPE?version=3&amp;hl=sk_SK&amp;rel=0"></param><param name="allowFullScreen" value="true"></param><param name="allowscriptaccess" value="always"></param><embed src="https://www.youtube.com/v/tnwBHjOuWPE?version=3&amp;hl=sk_SK&amp;rel=0" type="application/x-shockwave-flash" width="650" height="360" ></embed></object></p>
+
+        <h3>Tip<br/></h3>
+        <p className="text">Prečítajte si článok <a href="https://skaut.sk/akcia/505/druzina-roka-2010-viac-nez-len-sutaz/" target="_blank">Dru�ina roka 2010 - Viac ne� len s��a�</a>.</p>
+        <p className="text">Prečítajte si tie� <a href="https://skaut.sk/rozhovor/527/druzina-roka-2010-rozhovor-s-ha-ha-ha/" target="_blank">Rozhovor s HA-HA-HA</a>.</p>
+        </div>
+
+
+
+        <div className="txt t1">
+        <h3>Dru�ina roka 2009<br/></h3>
+
+        <p className="text">Do celoslovenskej s��a�e Dru�ina roka sa v roku 2009 zapojilo viac ako 50 dru��n. Ale iba sedem z nich sa stretlo 15. m�ja vo fin�le na Orave v Dolnom Kub�ne. Tu si dru�iny preverili svoje praktick� zru�nosti a schopnosti. Aj napriek tomu, �e v�etci boli v�born�, tak zv�azi� mohla len jedna dru�ina.</p>
+
+
+        <p className="text">A takto to teda vyzeralo fin�lov� sobotu v okol� Doln�ho Kub�na.</p>
+        <p className="note"><object width="480" height="385"><param name="movie" value="https://www.youtube.com/v/ZvWr0e8pXEQ&hl=cs_CZ&fs=1&rel=0&color1=0xe1600f&color2=0xfebd01"></param><param name="allowFullScreen" value="true"></param><param name="allowscriptaccess" value="always"></param><embed src="https://www.youtube.com/v/ZvWr0e8pXEQ&hl=cs_CZ&fs=1&rel=0&color1=0xe1600f&color2=0xfebd01" type="application/x-shockwave-flash" width="480" height="385"></embed></object></p>
+        <p className="text">Z pribli�ne 50 p�desiatich dru��n sa vo fin�le zostavil tento kone�n� rebr��ek, ktor� usporiadal najlep�ie dru�iny tohto roka.</p>
+        <p className="text">1. Jastrabi - 77. zbor Lesn� zmes Jastrab�<br />2. Baribaly - 49. zbor Geronimo Pre�ov<br />3. Bobri - 53. zbor Gentiana Doln� Kub�n<br />4. �abky - 87. zbor Bufinky tren��n<br />5. Palacinky - 1. zbor Badena-Powella Bratislava<br />6. Vlci - 13. zbor Bratislava Petr�alka<br />7. Pav�ci - 15. zbor Javorina Nov� Mesto nad V�hom</p>
+
+        <h3>Dru�ina roka 2009 m� meno Jastrabi<br/></h3>
+        <p className="text">Najlep�ou dru�inou roku 2009 sa stala dru�ina, ktor� nesie n�zov Jastrabi. Je zo 77. zboru Lesn� zmes Jastrab�. Prin�ame v�m rozhovor s touto dru�inou nieko�ko min�t po z�skan� ocenenia.</p>
+        <p className="note"><object width="480" height="385"><param name="movie" value="https://www.youtube.com/v/jBsCI8CDze8&hl=cs_CZ&fs=1&rel=0&color1=0xe1600f&color2=0xfebd01"></param><param name="allowFullScreen" value="true"></param><param name="allowscriptaccess" value="always"></param><embed src="https://www.youtube.com/v/jBsCI8CDze8&hl=cs_CZ&fs=1&rel=0&color1=0xe1600f&color2=0xfebd01" type="application/x-shockwave-flash" width="480" height="385"></embed></object></p>
+
+        <p className="text">Dru�ina zo 49. zbor Geronimo Pre�ov m� n�zov Baribaly. V celkovom hodnoten� obsadili druh� prie�ku na �o s� aj patri�ne hrd�. P�r min�t po prevzat� cien sme s nimi urobili nasledovn� rozhovor.</p>
+        <p className="note"><object width="480" height="385"><param name="movie" value="http://www.youtube.com/v/fuW4X3SAKas&hl=cs_CZ&fs=1&rel=0&color1=0xe1600f&color2=0xfebd01"></param><param name="allowFullScreen" value="true"></param><param name="allowscriptaccess" value="always"></param><embed src="https://www.youtube.com/v/fuW4X3SAKas&hl=cs_CZ&fs=1&rel=0&color1=0xe1600f&color2=0xfebd01" type="application/x-shockwave-flash" width="480" height="385"></embed></object></p>
+
+        <h3>Mal� resum� na z�ver<br/></h3>
+        <p className="text">Na z�ver sn�� len zhrnutie cel�ho tohto ve�k�ho projektu. Pa�o a Rich�o, slovo je va�e. </p>
+        <p className="note"><object width="480" height="385"><param name="movie" value="http://www.youtube.com/v/BPxLfZQYEPw&hl=cs_CZ&fs=1&rel=0&color1=0xe1600f&color2=0xfebd01"></param><param name="allowFullScreen" value="true"></param><param name="allowscriptaccess" value="always"></param><embed src="https://www.youtube.com/v/BPxLfZQYEPw&hl=cs_CZ&fs=1&rel=0&color1=0xe1600f&color2=0xfebd01" type="application/x-shockwave-flash" width="480" height="385"></embed></object></p>
+        </div>
+
+
+    </div>
+  );
+}
