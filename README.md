@@ -33,9 +33,10 @@ Ak PowerShell nemá problém so skriptmi, môžeš používať aj `npm` bez `.cm
 
 | Súbor | Čo obsahuje |
 | --- | --- |
-| `src/content/site.ts` | ročník, nadpisy, farby, obrázky, termíny, kontakty a informačné boxy |
+| `src/content/site.ts` | ročník, nadpisy, farby, obrázky, termíny, kroky „Ako to funguje“, príbeh ročníka, čísla (aj na stránke pravidiel), kontakty a informačné boxy |
 | `src/content/rules.ts` | všetky sekcie pravidiel |
-| `src/content/history.ts` | ročníky, texty, víťazi, odkazy a prípadné fotografie |
+| `src/content/history.ts` | ročníky, texty, víťazi, odkazy a galérie fotografií (`images`) |
+| `public/history/<rok>/` | fotografie histórie (návod v `public/history/README.md`) |
 | `public/` | obrázky, logá a grafika |
 | `src/services/historyService.ts` | jediné miesto, kde neskôr nahradiť testovacie dáta volaním API |
 | `src/styles.css` | rozloženie, mobilná verzia, veľkosti a detailný styling |
@@ -46,11 +47,24 @@ Príklad výmeny grafiky: vlož `public/novy-vizual.jpg` a v `src/content/site.t
 
 - `/` — nová úvodná stránka: hero vizuál, opis súťaže, čísla, priebeh, téma ročníka, CTA.
 - `/pravidla` — prehľad pravidiel a rozbaľovacie kategórie.
-- `/historia` — dynamický zoznam ročníkov so zobrazením detailu a vyhľadávaním, obsah zatiaľ z lokálnych dát.
+- `/historia` — zvýraznený posledný ročník, galéria fotografií s lightboxom (klávesy ←/→, Esc), náhradný obrázok pri chybe načítania, stavy načítavania/chyby/prázdneho výsledku, vyhľadávanie a zoznam ročníkov čakajúcich na doplnenie. Dáta idú cez `historyService`.
 - `/kontakt` — e-mail a sociálna sieť podľa pôvodnej stránky.
 - `/registracia` — viditeľný placeholder, nie aktívny zber údajov.
-- Prihlásenie v sidebare — vzhľad a validácia polí, **nie skutočné prihlasovanie**.
+- Prihlásenie v sidebare — označené „Ukážka“, zobrazenie hesla, odkaz „Prihlásenie“ v menu presunie kurzor do formulára; **nie skutočné prihlasovanie**, nič sa neodosiela ani neukladá.
 - Odstránený rebríček. Pôvodné anglické URL `/rules`, `/history`, `/contact`, `/registration` sú presmerované.
+
+### Pridanie fotografií do histórie
+
+1. Skopíruj fotky do `public/history/2025/` (napr. `finale-01.jpg`).
+2. V `src/content/history.ts` doplň do ročníka 2025:
+
+```ts
+images: [
+  { src: '/history/2025/finale-01.jpg', alt: 'Finalisti pri záverečnom ohni', caption: 'Finále 2025', credit: 'Foto: …' },
+],
+```
+
+Prvá fotka je titulná. Ak pole chýba alebo je prázdne, zobrazí sa „Fotogaléria čaká na fotografie“. Ročník s `published: false` sa ukáže len v zozname čakajúcich ročníkov.
 
 ## Čo nie je implementované (zámerne)
 

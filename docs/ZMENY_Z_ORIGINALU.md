@@ -14,3 +14,10 @@ Zdroj: ZIP `druzinaroka-main` poskytnutý pri zadaní.
 | informácie o registrácii ešte chýbajú | viditeľná sekcia s označením pripravovaného formulára |
 
 **Prečo je pôvodná história uložená ako referenčný TXT:** obsah ročníka 2025 je čitateľný, staršie sekcie obsahujú chyby kódovania (`�`), chýbajúce lokálne obrázky a staršie externé URL. Bez overených podkladov sa nemajú automaticky publikovať.
+
+## Úpravy december 2026
+
+- **História:** typ `HistoryImage` a pole `images` pre galérie; komponent `HistoryGallery` (mriežka, lightbox, náhradný obrázok pri chybe). Stránka má stavy načítavania, chyby s tlačidlom „Skúsiť znova“ a prázdneho výsledku. Neoverené ročníky sú zhrnuté v kompaktnom zozname namiesto 16 prázdnych kariet.
+- **Editovateľný obsah:** kroky „Ako to funguje“, príbeh ročníka, CTA, upozornenia k pravidlám a harmonogramu a čísla na stránke pravidiel sú v `src/content/site.ts`. Upozornenie pri harmonograme zmizne po nastavení `datesConfirmed: true`.
+- **Dizajn a prístupnosť:** väčšie písmo drobných textov, 16px vstupy na mobile (bez zoomu v iOS), štítok „Ukážka“ a zobrazenie hesla pri prihlásení, Esc zatvára mobilné menu, opravený prekrytý popis v hero sekcii.
+- **Overenie:** `typecheck` a `build` prešli; Playwright snímky na 1440, 820 a 390 px bez horizontálneho pretečenia a bez chýb v konzole.
