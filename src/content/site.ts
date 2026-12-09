@@ -32,19 +32,42 @@ export const site = {
     eyebrow: 'Celoslovenská skautská súťaž',
     title: 'Dobrodružstvo, ktoré zažijete spolu.',
     subtitle: 'Družina roka preverí váš dôvtip, spoluprácu a odvahu zvládnuť výzvy ako jeden tím.',
-    theme: 'Správne miesto, správny čas?',
   },
   intro: {
     eyebrow: 'O súťaži',
     title: 'Nie je to o jednom víťazovi. Je to o celej družine.',
     description: 'Družina roka je celoslovenská súťaž skautských družín. Čakajú vás online kolá, spoločné úlohy a príležitosť ukázať, čo dokážete ako tím.',
   },
+  /** "How it works" cards on the homepage. icon: one of 'team' | 'idea' | 'flag' | 'map' | 'compass'. */
+  steps: [
+    { id: '01', icon: 'team', title: 'Dajte dokopy družinu', description: 'Súťažte ako partia, ktorá sa pozná a drží spolu. Pred registráciou si overte podmienky účasti.' },
+    { id: '02', icon: 'idea', title: 'Zvládnite online kolá', description: 'Preverte svoju šikovnosť pri otázkach, pátraní a úlohách, ktoré potrebujú tímovú spoluprácu.' },
+    { id: '03', icon: 'flag', title: 'Zabojte o finále', description: 'Najúspešnejšie družiny dostanú šancu ukázať, čo v nich je, aj na spoločnom finále.' },
+  ],
+  /** Story of the current edition (homepage). */
+  story: {
+    title: 'Správne miesto, správny čas?',
+    paragraphs: [
+      'Jediné narodeninové želanie spustilo nečakané putovanie časom. Hrdinka príbehu hľadá tých najšikovnejších, ktorí jej dokážu pomôcť nájsť cestu späť.',
+      'Dokáže to práve vaša družina?',
+    ],
+    imageAlt: 'Grafika ročníka 2026: postava vchádza do obrovských hodín uprostred búrlivej krajiny',
+    sourceNote: 'Príbeh prevzatý z pôvodnej stránky ročníka 2026',
+  },
+  cta: {
+    eyebrow: 'Držte spolu',
+    title: 'Najlepší príbeh napíšete spoločne.',
+    text: 'Overte si základné podmienky účasti a pripravte sa na ďalší ročník.',
+  },
+  rulesNotice: 'Text vychádza z pôvodného projektu pre rok 2026. Organizátori musia potvrdiť pravidlá a presné termíny nového ročníka pred zverejnením.',
+  scheduleNotice: 'Ukážkové termíny z ročníka 2026 · čakajú na potvrdenie',
   notice: 'Pracovná verzia webu. Grafika a dátumy pochádzajú z podkladov ročníka 2026; nové termíny a pravidlá potvrdia organizátori.',
   registrationStatus: 'Informácie o prihlasovaní budú doplnené organizátormi.',
   email: 'druzinaroka@skauting.sk',
   instagram: 'https://www.instagram.com/druzinaroka',
   facebook: 'https://www.facebook.com/pages/skautsk/130592544708',
   datesConfirmed: false,
+  /** Key numbers shown on the homepage and the rules page. */
   stats: [
     { value: '5–7', label: 'členov družiny' },
     { value: '11–15', label: 'rokov (základné pravidlo)' },

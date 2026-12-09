@@ -37,7 +37,7 @@ function Schedule() {
         <span className="side-icon yellow"><CalendarClock size={19}/></span>
         <div><span className="eyebrow dark">ČASOVÝ PLÁN</span><h2 id="schedule-title">Harmonogram</h2></div>
       </div>
-      <p className="schedule-warning">Ukážkové termíny z ročníka 2026 · čakajú na potvrdenie</p>
+      {!site.datesConfirmed && <p className="schedule-warning">{site.scheduleNotice}</p>}
       <ol className="schedule-list">
         {schedule.map((item, index) => <li key={item.id}>
           <span className="schedule-number">{String(index + 1).padStart(2, '0')}</span>

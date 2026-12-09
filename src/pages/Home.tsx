@@ -1,12 +1,11 @@
+import type { ReactNode } from 'react';
 import { ArrowRight, ArrowUpRight, BadgeCheck, Compass, FlagTriangleRight, Lightbulb, Map, Sparkles, UsersRound } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { site } from '../content/site';
 
-const stages = [
-  { id: '01', icon: <UsersRound size={24}/>, title: 'Dajte dokopy družinu', description: 'Súťažte ako partia, ktorá sa pozná a drží spolu. Pred registráciou si overte podmienky účasti.' },
-  { id: '02', icon: <Lightbulb size={24}/>, title: 'Zvládnite online kolá', description: 'Preverte svoju šikovnosť pri otázkach, pátraní a úlohách, ktoré potrebujú tímovú spoluprácu.' },
-  { id: '03', icon: <FlagTriangleRight size={24}/>, title: 'Zabojte o finále', description: 'Najúspešnejšie družiny dostanú šancu ukázať, čo v nich je, aj na spoločnom finále.' },
-];
+const icons: Record<string, ReactNode> = {
+  team: <UsersRound size={24}/>, idea: <Lightbulb size={24}/>, flag: <FlagTriangleRight size={24}/>, map: <Map size={24}/>, compass: <Compass size={24}/>,
+};
 
 export default function Home() {
   return <div className="home-page">
@@ -33,15 +32,15 @@ export default function Home() {
     <section className="steps-section">
       <div className="section-top"><div><span className="eyebrow">AKO TO FUNGUJE</span><h2>Tri kroky k veľkému dobrodružstvu</h2></div><span className="section-ornament"><Compass size={38} strokeWidth={1.2}/></span></div>
       <div className="steps-grid">
-        {stages.map(s => <article key={s.id} className="step-card"><span className="step-icon">{s.icon}</span><span className="step-id">{s.id}</span><h3>{s.title}</h3><p>{s.description}</p></article>)}
+        {site.steps.map(s => <article key={s.id} className="step-card"><span className="step-icon" aria-hidden="true">{icons[s.icon] ?? icons.compass}</span><span className="step-id">{s.id}</span><h3>{s.title}</h3><p>{s.description}</p></article>)}
       </div>
     </section>
 
     <section className="theme-section">
-      <div className="theme-copy"><div className="eyebrow"><span className="eyebrow-line"/>TÉMA ROČNÍKA {site.edition}</div><h2>{site.hero.theme}</h2><p>Jediné narodeninové želanie spustilo nečakané putovanie časom. Hrdinka príbehu hľadá tých najšikovnejších, ktorí jej dokážu pomôcť nájsť cestu späť.</p><p>Dokáže to práve vaša družina?</p><div className="theme-badge"><Map size={17}/>Príbeh prevzatý z pôvodnej stránky ročníka {site.edition}</div></div>
-      <div className="theme-visual"><img src={site.images.secondaryHero} alt="Grafika ročníka 2026 s motívom cestovania v čase" loading="lazy"/><span className="theme-visual-caption">VIZUÁL ROČNÍKA {site.edition}</span></div>
+      <div className="theme-copy"><div className="eyebrow"><span className="eyebrow-line"/>TÉMA ROČNÍKA {site.edition}</div><h2>{site.story.title}</h2>{site.story.paragraphs.map(p => <p key={p}>{p}</p>)}<div className="theme-badge"><Map size={17} aria-hidden="true"/>{site.story.sourceNote}</div></div>
+      <div className="theme-visual"><img src={site.images.secondaryHero} alt={site.story.imageAlt} loading="lazy"/><span className="theme-visual-caption">VIZUÁL ROČNÍKA {site.edition}</span></div>
     </section>
 
-    <section className="cta-band"><span className="cta-star"><BadgeCheck size={25}/></span><div><span className="eyebrow">DRŽTE SPOLU</span><h2>Najlepší príbeh napíšete spoločne.</h2><p>Overte si základné podmienky účasti a pripravte sa na ďalší ročník.</p></div><Link to="/pravidla" className="btn btn-primary">Prejsť na pravidlá <ArrowRight size={18}/></Link></section>
+    <section className="cta-band"><span className="cta-star"><BadgeCheck size={25}/></span><div><span className="eyebrow">{site.cta.eyebrow}</span><h2>{site.cta.title}</h2><p>{site.cta.text}</p></div><Link to="/pravidla" className="btn btn-primary">Prejsť na pravidlá <ArrowRight size={18}/></Link></section>
   </div>;
 }
