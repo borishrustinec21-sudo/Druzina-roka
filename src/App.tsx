@@ -16,7 +16,11 @@ export default function App() {
   useEffect(() => {
     if (hash) {
       const id = decodeURIComponent(hash.slice(1));
-      window.requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }));
+      window.requestAnimationFrame(() => {
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+        // Jump straight into the login form when the "Prihlásenie" link is used.
+        if (id === 'prihlasenie') document.getElementById('patrol-code')?.focus({ preventScroll: true });
+      });
     } else {
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
