@@ -17,7 +17,8 @@ Zdroj: ZIP `druzinaroka-main` poskytnutý pri zadaní.
 
 ## Úpravy december 2026
 
-- **História:** typ `HistoryImage` a pole `images` pre galérie; komponent `HistoryGallery` (mriežka, lightbox, náhradný obrázok pri chybe). Stránka má stavy načítavania, chyby s tlačidlom „Skúsiť znova“ a prázdneho výsledku. Neoverené ročníky sú zhrnuté v kompaktnom zozname namiesto 16 prázdnych kariet.
-- **Editovateľný obsah:** kroky „Ako to funguje“, príbeh ročníka, CTA, upozornenia k pravidlám a harmonogramu a čísla na stránke pravidiel sú v `src/content/site.ts`. Upozornenie pri harmonograme zmizne po nastavení `datesConfirmed: true`.
-- **Dizajn a prístupnosť:** väčšie písmo drobných textov, 16px vstupy na mobile (bez zoomu v iOS), štítok „Ukážka“ a zobrazenie hesla pri prihlásení, Esc zatvára mobilné menu, opravený prekrytý popis v hero sekcii.
-- **Overenie:** `typecheck` a `build` prešli; Playwright snímky na 1440, 820 a 390 px bez horizontálneho pretečenia a bez chýb v konzole.
+- **História:** fotky sa konečne zobrazujú. Každý ročník môže mať viac fotiek, dajú sa zväčšiť kliknutím. Keď sa fotka nenačíta, ukáže sa náhradný obrázok. Stránka ukáže aj načítavanie a chybu s tlačidlom „Skúsiť znova“. Prázdne ročníky sú v jednom krátkom zozname namiesto 16 prázdnych kariet.
+- **Ľahšie úpravy:** texty z úvodnej stránky („Ako to funguje“, téma ročníka, výzva dole), čísla v pravidlách a upozornenia sú teraz v `src/content/site.ts`.
+- **Vzhľad:** väčšie písmo, na mobile sa pri písaní do polí stránka nezväčšuje, prihlásenie má štítok „Ukážka“ a tlačidlo na zobrazenie hesla, `Esc` zavrie mobilné menu, opravený prekrytý text na úvodnom obrázku.
+- **Komentáre v súboroch s obsahom** sú po slovensky.
+- **Kontrola:** `typecheck` a `build` prešli. Web sme pozreli na šírke 1440, 820 a 390 px – nič nepretekalo do strany a v konzole neboli chyby.

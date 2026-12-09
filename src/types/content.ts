@@ -11,13 +11,13 @@ export type RuleSection = {
   paragraphs: string[];
 };
 
-/** One photo of a past edition. `src` is a path in public/ (e.g. /history/2025/finale-01.jpg) or a full URL from the future API. */
+/** Jedna fotka z ročníka. `src` je cesta v public/ (napr. /history/2025/finale-01.jpg) alebo celá URL z budúceho API. */
 export type HistoryImage = {
   src: string;
-  /** Required: describe what is in the photo, in Slovak. */
+  /** Povinné: krátko popíš, čo je na fotke (pre nevidiacich a keď sa fotka nenačíta). */
   alt: string;
   caption?: string;
-  /** Photographer / source, shown under the photo. */
+  /** Autor fotky alebo zdroj, ukáže sa pod fotkou. */
   credit?: string;
 };
 
@@ -26,10 +26,10 @@ export type HistoryEntry = {
   title: string;
   summary: string;
   winner?: string;
-  /** Gallery of the edition. Empty or missing = a "photos coming" placeholder is shown. */
+  /** Fotky ročníka. Ak je pole prázdne, ukáže sa „fotky doplnia organizátori“. */
   images?: HistoryImage[];
   sourceUrl?: string;
   sourceLabel?: string;
-  /** false = organisers have not yet supplied verified text/photos for this year. */
+  /** false = organizátori k tomuto roku ešte neposlali overený text a fotky. */
   published: boolean;
 };

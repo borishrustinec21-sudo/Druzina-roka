@@ -1,7 +1,7 @@
-# Fotografie histórie
+# Fotky do histórie
 
-Sem patria fotografie starších ročníkov, po jednom priečinku na rok, napr. `public/history/2025/finale-01.jpg`.
-Potom ich zapíšte do `src/content/history.ts` do poľa `images` daného ročníka (cesta začína `/history/...`, `alt` je povinný).
+Sem patria fotky starších ročníkov. Pre každý rok sprav priečinok, napríklad `public/history/2025/finale-01.jpg`.
+Potom fotku zapíš do `src/content/history.ts` k danému roku do `images` (cesta začína `/history/...` a `alt` je povinný). Celý návod je v hlavnom `README.md`.
 
-- Používajte iba fotografie, ktoré organizátori schválili na zverejnenie.
-- Odporúčaná veľkosť: šírka cca 1600 px, JPG/WebP, do 400 kB.
+- Dávaj sem iba fotky, ktoré organizátori dovolili zverejniť.
+- Ideálne JPG so šírkou okolo 1600 px a do 400 kB.

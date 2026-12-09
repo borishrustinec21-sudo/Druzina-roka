@@ -1,7 +1,7 @@
 import type { RuleSection } from '../types/content';
 
-/** Adapted, not silently changed, from src/app/rules/page.tsx in the original ZIP.
- * Organisers must confirm age cutoffs, deadlines and edition labels before launch.
+/** Pravidlá súťaže. Každá sekcia je jeden rozbaľovací blok na stránke Pravidlá.
+ * Text je prevzatý z pôvodného webu (2026). Vek, termíny a ročník musia ešte potvrdiť organizátori.
  */
 export const rules: RuleSection[] = [
   {
