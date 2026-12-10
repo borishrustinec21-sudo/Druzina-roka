@@ -1,9 +1,30 @@
-import { ArrowUpRight, Instagram, Mail, MessageCircle, Send } from 'lucide-react';
-import PageHeading from '../components/PageHeading';
+import { ArrowUpRight } from 'lucide-react';
+import PageHeader from '../components/PageHeader';
 import { site } from '../content/site';
+import { usePageTitle } from '../hooks/usePageTitle';
+import EmailText from '../components/EmailText';
 
 export default function Contact() {
-  return <div className="inner-page"><PageHeading icon={<MessageCircle size={24}/>} eyebrow="SME TU PRE VÁS" title="Kontakt" description="Máte otázky k súťaži alebo potrebujete poradiť? Ozvite sa organizátorom."/>
-    <div className="contact-cards"><a className="contact-card" href={`mailto:${site.email}`}><span className="contact-icon"><Mail size={25}/></span><span className="eyebrow dark">NAPÍŠTE NÁM</span><h2>E-mail</h2><p>{site.email}</p><span className="contact-arrow"><Send size={20}/></span></a><a className="contact-card" href={site.instagram} rel="noopener noreferrer" target="_blank"><span className="contact-icon"><Instagram size={25}/></span><span className="eyebrow dark">SLEDUJTE NÁS</span><h2>Instagram</h2><p>@druzinaroka</p><span className="contact-arrow"><ArrowUpRight size={20}/></span></a></div>
-  </div>;
+  usePageTitle('Kontakt');
+  return <>
+    <PageHeader num="04" label="Kontakt" title="Napíšte nám" lead="Máte otázky k súťaži alebo potrebujete poradiť? Ozvite sa organizátorom." />
+    <section className="section section--paper section--tight" aria-label="Kontakty">
+      <div className="wrap">
+        <ul className="contact-list">
+          <li className="contact-row">
+            <p className="contact-kind">E-mail</p>
+            <a className="contact-value" href={`mailto:${site.email}`}><EmailText email={site.email} /></a>
+          </li>
+          <li className="contact-row">
+            <p className="contact-kind">Instagram</p>
+            <a className="contact-value" href={site.instagram} target="_blank" rel="noopener noreferrer">@druzinaroka<ArrowUpRight aria-hidden="true" /><span className="sr-only">(otvorí sa v novom okne)</span></a>
+          </li>
+          <li className="contact-row">
+            <p className="contact-kind">Facebook</p>
+            <a className="contact-value" href={site.facebook} target="_blank" rel="noopener noreferrer">{site.organizer}<ArrowUpRight aria-hidden="true" /><span className="sr-only">(otvorí sa v novom okne)</span></a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </>;
 }
