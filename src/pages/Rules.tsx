@@ -1,19 +1,69 @@
-import { AlertCircle, ArrowRight, BookOpen, CheckCircle2, UsersRound } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import PageHeading from '../components/PageHeading';
+import { ArrowRight } from 'lucide-react';
+import PageHeader from '../components/PageHeader';
+import Notice from '../components/Notice';
 import { rules } from '../content/rules';
 import { site } from '../content/site';
+import { usePageTitle } from '../hooks/usePageTitle';
 
-const factIcons = [<UsersRound key="u" size={23} aria-hidden="true"/>, <CheckCircle2 key="c" size={23} aria-hidden="true"/>, <BookOpen key="b" size={23} aria-hidden="true"/>];
+const anchor = (id: string) => `pravidla-${id}`;
+
+/** Zvýrazní v obsahu tú časť pravidiel, ktorú práve čítate. */
+function useActiveSection(ids: string[]) {
+  const [active, setActive] = useState(ids[0]);
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(entries => {
+      const visible = entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (visible[0]) setActive(visible[0].target.id);
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    ids.forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
+    return () => io.disconnect();
+  }, [ids]);
+  return active;
+}
+
+const ids = rules.map(r => anchor(r.id));
 
 export default function Rules() {
-  return <div className="inner-page">
-    <PageHeading icon={<BookOpen size={24}/>} eyebrow="VŠETKO NA JEDNOM MIESTE" title="Pravidlá súťaže" description="Zistite, kto sa môže prihlásiť, ako prebiehajú kolá a čo bude vaša družina potrebovať."/>
-    <div className="rules-disclaimer"><AlertCircle size={21}/><div><strong>Predbežné pravidlá</strong><p>{site.rulesNotice}</p></div></div>
-    <div className="rules-facts">{site.stats.map((stat, i) => <div key={stat.label}>{factIcons[i % factIcons.length]}<strong>{stat.value}</strong><span>{stat.label}</span></div>)}</div>
-    <section className="rules-accordion" aria-labelledby="sections-title"><div className="section-top"><div><span className="eyebrow">PODMIENKY A PRIEBEH</span><h2 id="sections-title">Čo treba vedieť</h2></div></div>
-      {rules.map((section, index) => <details key={section.id} className="rule-detail" open={index === 0}><summary><span className="rule-index">{String(index + 1).padStart(2, '0')}</span><span className="rule-title">{section.title}</span><span className="rule-plus" aria-hidden="true"/></summary><div className="rule-body">{section.paragraphs.map((paragraph, idx) => <p key={idx}>{paragraph}</p>)}</div></details>)}
+  usePageTitle('Pravidlá');
+  const active = useActiveSection(ids);
+  return <>
+    <PageHeader num="02" label="Pravidlá" title="Pravidlá súťaže" lead="Kto sa môže zapojiť, ako prebiehajú kolá a čo bude vaša družina potrebovať.">
+      {!site.datesConfirmed && <Notice tone="night">{site.rulesNotice}</Notice>}
+    </PageHeader>
+    <section className="section section--paper section--tight" aria-label="Pravidlá">
+      <div className="wrap">
+        <dl className="facts">
+          {site.stats.map(stat => <div key={stat.label}><dt>{stat.label}</dt><dd>{stat.value}</dd></div>)}
+        </dl>
+        <div className="doc">
+          <nav className="doc-index" aria-label="Obsah pravidiel">
+            <p className="doc-index-title">Obsah</p>
+            <ol>
+              {rules.map((section, i) => <li key={section.id}>
+                <a href={`#${anchor(section.id)}`} aria-current={active === anchor(section.id) ? 'location' : undefined}>
+                  <span>{String(i + 1).padStart(2, '0')}</span>{section.title}
+                </a>
+              </li>)}
+            </ol>
+          </nav>
+          <div className="doc-body">
+            {rules.map((section, i) => <section key={section.id} id={anchor(section.id)} className="doc-section" aria-labelledby={`${anchor(section.id)}-title`}>
+              <p className="doc-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
+              <div>
+                <h2 id={`${anchor(section.id)}-title`} className="doc-title">{section.title}</h2>
+                {section.paragraphs.map(p => <p key={p}>{p}</p>)}
+              </div>
+            </section>)}
+            <div className="doc-help">
+              <p>Potrebujete výnimku alebo vysvetlenie pravidiel? Napíšte organizátorom.</p>
+              <Link to="/kontakt" viewTransition className="text-link">Kontakt<ArrowRight size={18} aria-hidden="true" /></Link>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
-    <div className="info-bottom"><span className="info-bottom-icon"><AlertCircle size={22}/></span><div><h3>Niečo vám nie je jasné?</h3><p>Ak potrebujete výnimku alebo vysvetlenie pravidiel, kontaktujte organizátorov.</p></div><Link to="/kontakt" className="text-link">Napíšte nám <ArrowRight size={17}/></Link></div>
-  </div>;
+  </>;
 }

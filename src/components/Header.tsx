@@ -1,42 +1,74 @@
 import { useEffect, useState } from 'react';
-import { NavLink } from 'react-router-dom';
-import { ArrowUpRight, Compass, Menu, X } from 'lucide-react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { LockKeyhole, Menu, X } from 'lucide-react';
+import { navigation, site } from '../content/site';
+import { useModalDialog } from '../hooks/useModalDialog';
 
-const links = [
-  { href: '/', label: 'Úvod', end: true },
-  { href: '/pravidla', label: 'Pravidlá' },
-  { href: '/historia', label: 'História' },
-  { href: '/kontakt', label: 'Kontakt' },
-];
+type Props = { onLogin: () => void };
 
-export default function Header() {
-  const [open, setOpen] = useState(false);
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [open]);
-  return (
-    <header className="site-header">
-      <div className="header-inner container">
-        <NavLink to="/" aria-label="Družina roka – úvodná stránka" className="brand" onClick={() => setOpen(false)}>
-          <span className="brand-icon"><Compass size={24} strokeWidth={2.2} /></span>
-          <span className="brand-copy"><strong>DRUŽINA ROKA</strong><small>SKAUTSKÁ SÚŤAŽ</small></span>
-        </NavLink>
-        <button type="button" className="mobile-toggle" aria-label={open ? 'Zavrieť menu' : 'Otvoriť menu'} aria-expanded={open} aria-controls="main-navigation" onClick={() => setOpen(!open)}>
-          {open ? <X size={24}/> : <Menu size={24}/>}
-        </button>
-        <nav id="main-navigation" className={open ? 'main-nav open' : 'main-nav'} aria-label="Hlavná navigácia">
-          {links.map((l) => (
-            <NavLink key={l.href} to={l.href} end={l.end} onClick={() => setOpen(false)} className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>{l.label}</NavLink>
-          ))}
-          <a href="#prihlasenie" className="nav-link" onClick={() => setOpen(false)}>Prihlásenie</a>
-          <NavLink to="/registracia" className="nav-cta" onClick={() => setOpen(false)}>
-            Registrácia <ArrowUpRight size={16} aria-hidden="true"/>
-          </NavLink>
-        </nav>
+function Brand({ onClick }: { onClick?: () => void }) {
+  return <Link to="/" viewTransition className="brand" aria-label={`${site.brand} – úvodná stránka`} onClick={onClick}>
+    <img src="/slsk-lilia.svg" alt="" width="28" height="27" />
+    <span className="brand-name">{site.brand}</span>
+  </Link>;
+}
+
+function MobileMenu({ open, onClose, onLogin }: { open: boolean; onClose: () => void; onLogin: () => void }) {
+  const ref = useModalDialog(open);
+  return <dialog ref={ref} id="mobile-menu" className="mobile-menu" aria-label="Menu" onClose={onClose}>
+    <div className="mobile-menu-inner topo">
+      <div className="mobile-menu-top">
+        <Brand onClick={onClose} />
+        <button type="button" className="icon-btn" onClick={onClose} aria-label="Zavrieť menu"><X size={24} /></button>
       </div>
-    </header>
-  );
+      <nav aria-label="Hlavná navigácia">
+        <ol className="mobile-nav">
+          {navigation.map((item, i) => <li key={item.to}>
+            <NavLink to={item.to} end={item.to === '/'} viewTransition onClick={onClose}>
+              <span className="mobile-nav-num">{String(i + 1).padStart(2, '0')}</span>{item.label}
+            </NavLink>
+          </li>)}
+        </ol>
+      </nav>
+      <div className="mobile-menu-actions">
+        <Link to="/registracia" viewTransition className="btn btn-primary btn-block" onClick={onClose}>Registrácia družiny</Link>
+        <button type="button" className="btn btn-ghost btn-block" onClick={onLogin}><LockKeyhole size={18} aria-hidden="true" />Prihlásenie</button>
+      </div>
+    </div>
+  </dialog>;
+}
+
+export default function Header({ onLogin }: Props) {
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 24);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, []);
+  useEffect(() => setMenuOpen(false), [pathname]);
+
+  return <header className="site-header" data-scrolled={scrolled ? '' : undefined}>
+    <div className="wrap header-bar">
+      <Brand />
+      <nav className="main-nav" aria-label="Hlavná navigácia">
+        <ul>
+          {navigation.map(item => <li key={item.to}>
+            <NavLink to={item.to} end={item.to === '/'} viewTransition className="nav-link">{item.label}</NavLink>
+          </li>)}
+        </ul>
+      </nav>
+      <div className="header-actions">
+        <button type="button" className="btn btn-ghost btn-sm" onClick={onLogin}><LockKeyhole size={16} aria-hidden="true" />Prihlásenie</button>
+        <Link to="/registracia" viewTransition className="btn btn-primary btn-sm">Registrácia</Link>
+      </div>
+      <button type="button" className="icon-btn menu-toggle" aria-expanded={menuOpen} aria-controls="mobile-menu" onClick={() => setMenuOpen(true)}>
+        <Menu size={24} aria-hidden="true" /><span className="sr-only">Otvoriť menu</span>
+      </button>
+    </div>
+    <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} onLogin={() => { setMenuOpen(false); onLogin(); }} />
+  </header>;
 }
