@@ -1,79 +1,137 @@
-# Družina roka — React frontend
+# Družina roka – web (frontend)
 
-Samostatná, modernizovaná frontendová verzia pôvodného projektu `skautisk/druzinaroka`.
+Toto je nová verzia webu súťaže Družina roka. Je spravená v **Reacte + TypeScripte + Vite**.
+Je to iba **frontend**, teda to, čo vidí návštevník. Backend (prihlasovanie, databázu, odosielanie formulárov) dodajú organizátori neskôr.
 
-**Technológie:** React 19, TypeScript, Vite, React Router, čisté CSS a ikony Lucide. **Bez Next.js, Prisma, databázy a backendu.** Z originálu sú zachované vybrané obrázky a vizuály (sú v `public/`).
+## Ako web spustiť (Windows, VS Code)
 
-## Spustenie vo Windows / VS Code
-
-Nainštaluj Node.js 22 LTS alebo novší, rozbaľ ZIP a otvor **tento priečinok**, v ktorom je `package.json`. Najjednoduchšie je na Windowse dvakrát kliknúť na `START-WINDOWS.bat`. Ak chceš použiť terminál VS Code (PowerShell), zadaj:
+1. Nainštaluj si **Node.js** (verzia 22 alebo novšia).
+2. Vo VS Code otvor priečinok, v ktorom je súbor `package.json`.
+3. V termináli napíš:
 
 ```powershell
 npm.cmd install
 npm.cmd run dev
 ```
 
-Potom otvor adresu, ktorú vypíše Vite (bežne <http://localhost:3000/>). Na overenie zostavenia:
+4. Otvor adresu, ktorú vypíše terminál (väčšinou <http://localhost:3000/>).
+
+Na Windowse môžeš aj dvakrát kliknúť na `START-WINDOWS.bat`.
+
+Kontrola, či je všetko v poriadku:
 
 ```powershell
 npm.cmd run typecheck
 npm.cmd run build
 ```
 
-Ak PowerShell nemá problém so skriptmi, môžeš používať aj `npm` bez `.cmd`.
+### Keď niečo nejde
 
-### Najčastejšie chyby
+- **`ENOENT package.json`** – si v zlom priečinku. Otvor ten, kde je `package.json`.
+- **`npm.ps1 cannot be loaded`** – píš `npm.cmd` namiesto `npm`.
+- **Port 3000 je obsadený** – Vite sám vyberie iný port, otvor adresu z terminálu.
+- **Nový obrázok sa neukazuje** – skontroluj, či je v priečinku `public/` a či sedí názov aj prípona (`.jpg`, `.png`…).
 
-- `ENOENT package.json` → si v nesprávnom adresári. Otvor priamo `druzinaroka-react`.
-- `npm.ps1 cannot be loaded` → použi `npm.cmd`, nie `npm`.
-- Port 3000 je obsadený → Vite vypíše inú lokálnu adresu; otvor tú.
-- Nové obrázky sa nezobrazujú → patria do `public/`, názov a príponu musíš upraviť v `src/content/site.ts`.
+## Kde čo meniť
 
-## Kde meniť obsah bez programovania komponentov
+Texty, obrázky a dátumy sa menia **v súboroch v `src/content/`**. Komponenty (súbory v `src/pages/` a `src/components/`) netreba otvárať.
 
-| Súbor | Čo obsahuje |
+| Súbor | Čo v ňom je |
 | --- | --- |
-| `src/content/site.ts` | ročník, nadpisy, farby, obrázky, termíny, kontakty a informačné boxy |
-| `src/content/rules.ts` | všetky sekcie pravidiel |
-| `src/content/history.ts` | ročníky, texty, víťazi, odkazy a prípadné fotografie |
-| `public/` | obrázky, logá a grafika |
-| `src/services/historyService.ts` | jediné miesto, kde neskôr nahradiť testovacie dáta volaním API |
-| `src/styles.css` | rozloženie, mobilná verzia, veľkosti a detailný styling |
+| `src/content/site.ts` | ročník, farby, obrázky, nadpisy, texty na úvodnej stránke, čísla, harmonogram, e-mail a sociálne siete |
+| `src/content/rules.ts` | pravidlá súťaže |
+| `src/content/history.ts` | ročníky na stránke História (text, víťaz, odkaz, fotky) |
+| `public/` | obrázky a logá |
+| `public/history/<rok>/` | fotky starších ročníkov |
+| `src/styles.css` | vzhľad webu (veľkosti, rozloženie, mobilná verzia) |
 
-Príklad výmeny grafiky: vlož `public/novy-vizual.jpg` a v `src/content/site.ts` zmeň `images.hero` na `'/novy-vizual.jpg'`. Zmeny v konfiguračnom súbore sa zobrazia pri vývoji automaticky.
+### Zmena hlavného obrázka alebo loga
 
-## Čo je implementované
+1. Daj nový obrázok do `public/`, napríklad `public/vizual-2027.jpg`.
+2. V `src/content/site.ts` prepíš cestu v časti `images`:
 
-- `/` — nová úvodná stránka: hero vizuál, opis súťaže, čísla, priebeh, téma ročníka, CTA.
-- `/pravidla` — prehľad pravidiel a rozbaľovacie kategórie.
-- `/historia` — dynamický zoznam ročníkov so zobrazením detailu a vyhľadávaním, obsah zatiaľ z lokálnych dát.
-- `/kontakt` — e-mail a sociálna sieť podľa pôvodnej stránky.
-- `/registracia` — viditeľný placeholder, nie aktívny zber údajov.
-- Prihlásenie v sidebare — vzhľad a validácia polí, **nie skutočné prihlasovanie**.
-- Odstránený rebríček. Pôvodné anglické URL `/rules`, `/history`, `/contact`, `/registration` sú presmerované.
-
-## Čo nie je implementované (zámerne)
-
-- Backend, autentifikácia a uloženie hesiel, administrácia, databáza, odosielanie formulárov, nahrávanie fotiek.
-- Dynamické interné stránky po prihlásení (úlohy, odovzdanie, administrátor). Organizátori ich majú ešte špecifikovať.
-- Grafický editor / CMS. Úpravy zatiaľ prebiehajú v súboroch.
-
-**Pozor:** Pred publikovaním musí organizátor potvrdiť obsah a aktuálne termíny. Zdrojové stránky v pôvodnom projekte miešajú ročníky 2026/2027 a niektoré texty archívu majú pokazené kódovanie. V tejto verzii sú neoverené termíny výslovne označené, archív 2025 vychádza z pôvodného textu a staršie ročníky sú označené ako „doplnia organizátori“. Pôvodná stránka histórie je zachovaná ako čitateľný referenčný zdroj v `docs/history-source-reference.txt`, nie ako aktívny komponent.
-
-## Ako to dať na GitHub bezpečne
-
-Tento ZIP je **samostatná React verzia**, nie úprava GitHub repozitára priamo. Nemeň `main` bez schválenia; najprv vo svojom lokálnom klone založ branch:
-
-```powershell
-git switch -c frontend/react-redesign
+```ts
+images: {
+  hero: '/vizual-2027.jpg',
+  ...
+}
 ```
 
-Následne na tomto branchi nahraď starý Next.js frontend obsahom tohto ZIP-u. Stará Next.js / Prisma implementácia zostane v `main` a v histórii Gitu. Po kontrole vytvor pull request. Ak sa backend bude vyvíjať v tom istom repozitári, treba sa s tímom dohodnúť na oddelení frontend/backendu, aby sa neprepísali cudzie úpravy.
+Cesta začína lomkou `/` a slovo `public` sa do nej nepíše.
 
-## API integrácia neskôr
+### Zmena farieb
 
-V `src/services/historyService.ts` je funkcia `loadHistory(): Promise<HistoryEntry[]>`. Aktuálne vracia testovacie `historyEntries`. Po dohode API sa prepne napr. na `fetch('/api/history')`, doplní validácia odpovedí a ošetrenie chýb. Login ani formuláre **nestačí** spraviť pomocou údajov v Reacte — autentifikácia patrí do backendu.
+V `src/content/site.ts` v časti `theme`. Hlavná farba tlačidiel je `accent`, tmavá farba je `navy`.
 
-## Poznámky k deployu
+### Zmena dátumov (harmonogram)
 
-Vite vytvorí `dist/` cez `npm.cmd run build`. Server musí pri priamom otvorení URL ako `/pravidla` vracať `index.html` (SPA fallback). Vite development server to podporuje automaticky.
+Na konci súboru `src/content/site.ts` je zoznam `schedule`. Keď organizátori dátumy potvrdia, nastav `datesConfirmed: true` a zmizne upozornenie „čakajú na potvrdenie“.
+
+### Pridanie fotiek do histórie
+
+1. Fotky nahraj do priečinka podľa roku, napríklad `public/history/2025/finale-01.jpg`.
+2. V `src/content/history.ts` ich pri danom roku zapíš do `images`:
+
+```ts
+images: [
+  { src: '/history/2025/finale-01.jpg', alt: 'Finalisti pri záverečnom ohni', caption: 'Finále 2025', credit: 'Foto: Meno Priezvisko' },
+  { src: '/history/2025/finale-02.jpg', alt: 'Družina rieši úlohu v lese' },
+],
+```
+
+- `src` – cesta k fotke (povinné)
+- `alt` – krátky popis, čo je na fotke (povinné, pomáha nevidiacim a ukáže sa, keď sa fotka nenačíta)
+- `caption` – popis pod fotkou (nepovinné)
+- `credit` – autor fotky (nepovinné)
+
+Prvá fotka v zozname je hlavná (najväčšia). Na fotku sa dá kliknúť a zväčšiť ju, šípkami sa prepína a `Esc` ju zavrie.
+Ak ročník nemá žiadne fotky, ukáže sa namiesto nich „Fotogaléria čaká na fotografie“.
+
+**Dávaj sem iba fotky, ktoré organizátori dovolili zverejniť.** Ideálne JPG so šírkou okolo 1600 px a do 400 kB.
+
+### Pridanie nového ročníka do histórie
+
+Do zoznamu v `src/content/history.ts` pridaj nový objekt:
+
+```ts
+{
+  year: 2026,
+  title: 'Správne miesto, správny čas?',
+  summary: 'Krátky popis ročníka…',
+  winner: 'Názov družiny – zbor, mesto',
+  images: [],
+  published: true,
+},
+```
+
+`published: false` znamená, že ročník ešte nemá overený text. Taký ročník sa ukáže iba v zozname „Ročníky čakajúce na doplnenie“.
+
+## Čo web už vie
+
+- **Úvod (`/`)** – veľký obrázok, čo je súťaž, čísla, ako to funguje, téma ročníka.
+- **Pravidlá (`/pravidla`)** – pravidlá v rozbaľovacích blokoch.
+- **História (`/historia`)** – posledný ročník, galéria fotiek, vyhľadávanie podľa roku a zoznam ročníkov, ktoré ešte treba doplniť.
+- **Kontakt (`/kontakt`)** a **Registrácia (`/registracia`)** – registrácia je zatiaľ len miesto pre budúci formulár.
+- **Prihlásenie v bočnom paneli** – je to iba ukážka vzhľadu. Nič sa neodosiela ani neukladá.
+- Rebríček je úplne odstránený.
+- Web funguje na počítači, tablete aj mobile.
+
+## Čo zatiaľ nefunguje (zámerne)
+
+- Skutočné prihlásenie, registrácia, odovzdávanie úloh a administrácia – čakáme na backend a zadanie od organizátorov.
+- Termíny a pravidlá sú z ročníka 2026 a na webe sú označené ako nepotvrdené.
+- Texty a fotky starších ročníkov ešte musia poslať organizátori.
+
+Otvorené otázky pre organizátorov sú v `docs/CO_OD_ORGANIZATOROV.md` a zoznam zmien v `docs/ZMENY_Z_ORIGINALU.md`.
+
+## Napojenie na API neskôr
+
+História sa načítava cez funkciu `loadHistory()` v `src/services/historyService.ts`. Keď bude API, stačí zmeniť iba túto funkciu (príklad je priamo v nej). Prihlásenie musí riešiť backend, nie React.
+
+## Nasadenie na server
+
+`npm.cmd run build` vytvorí priečinok `dist/`. Server musí pri adresách ako `/pravidla` vrátiť `index.html` (tzv. SPA fallback), inak sa po obnovení stránky ukáže chyba 404.
+
+## Práca s Gitom
+
+Do vetvy `main` nepíšeme priamo. Každá zmena ide do vlastnej vetvy a potom cez pull request.

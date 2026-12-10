@@ -14,3 +14,11 @@ Zdroj: ZIP `druzinaroka-main` poskytnutý pri zadaní.
 | informácie o registrácii ešte chýbajú | viditeľná sekcia s označením pripravovaného formulára |
 
 **Prečo je pôvodná história uložená ako referenčný TXT:** obsah ročníka 2025 je čitateľný, staršie sekcie obsahujú chyby kódovania (`�`), chýbajúce lokálne obrázky a staršie externé URL. Bez overených podkladov sa nemajú automaticky publikovať.
+
+## Úpravy december 2026
+
+- **História:** fotky sa konečne zobrazujú. Každý ročník môže mať viac fotiek, dajú sa zväčšiť kliknutím. Keď sa fotka nenačíta, ukáže sa náhradný obrázok. Stránka ukáže aj načítavanie a chybu s tlačidlom „Skúsiť znova“. Prázdne ročníky sú v jednom krátkom zozname namiesto 16 prázdnych kariet.
+- **Ľahšie úpravy:** texty z úvodnej stránky („Ako to funguje“, téma ročníka, výzva dole), čísla v pravidlách a upozornenia sú teraz v `src/content/site.ts`.
+- **Vzhľad:** väčšie písmo, na mobile sa pri písaní do polí stránka nezväčšuje, prihlásenie má štítok „Ukážka“ a tlačidlo na zobrazenie hesla, `Esc` zavrie mobilné menu, opravený prekrytý text na úvodnom obrázku.
+- **Komentáre v súboroch s obsahom** sú po slovensky.
+- **Kontrola:** `typecheck` a `build` prešli. Web sme pozreli na šírke 1440, 820 a 390 px – nič nepretekalo do strany a v konzole neboli chyby.
