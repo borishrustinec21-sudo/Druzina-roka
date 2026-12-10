@@ -40,7 +40,6 @@ export default function App() {
   return <div className="app" style={theme}>
     <a href="#main-content" className="skip-link">Preskočiť na obsah</a>
     <Header/>
-    <div className="site-notice" role="note"><div className="container"><span className="notice-dot" aria-hidden="true"/>{site.notice}</div></div>
     <div className="container layout-grid">
       <main id="main-content" className="main-content">
         <Routes>

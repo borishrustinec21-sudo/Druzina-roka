@@ -122,8 +122,6 @@ Do zoznamu v `src/content/history.ts` pridaj nový objekt:
 - Termíny a pravidlá sú z ročníka 2026 a na webe sú označené ako nepotvrdené.
 - Texty a fotky starších ročníkov ešte musia poslať organizátori.
 
-Otvorené otázky pre organizátorov sú v `docs/CO_OD_ORGANIZATOROV.md` a zoznam zmien v `docs/ZMENY_Z_ORIGINALU.md`.
-
 ## Napojenie na API neskôr
 
 História sa načítava cez funkciu `loadHistory()` v `src/services/historyService.ts`. Keď bude API, stačí zmeniť iba túto funkciu (príklad je priamo v nej). Prihlásenie musí riešiť backend, nie React.

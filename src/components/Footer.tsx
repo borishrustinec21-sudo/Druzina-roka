@@ -14,6 +14,6 @@ export default function Footer() {
       <div className="footer-links"><span className="footer-label">SPOJME SA</span><a href={`mailto:${site.email}`}><Mail size={15}/>{site.email}</a><a href={site.instagram} rel="noopener noreferrer" target="_blank"><Instagram size={15}/>Instagram <ArrowUpRight size={13}/></a></div>
       <div className="footer-partner"><span className="footer-label">SÚŤAŽ SLOVENSKÉHO SKAUTINGU</span><img src={site.images.skautingLogo} alt="Slovenský skauting" loading="lazy" /><img className="edition-mark" src={site.images.editionLogo} alt={`Nápis Družina roka ${site.edition}`} loading="lazy" /></div>
     </div>
-    <div className="container footer-bottom"><span>© {new Date().getFullYear()} Družina roka</span><span>Pracovný frontend · Obsah podlieha schváleniu organizátormi</span></div>
+    <div className="container footer-bottom"><span>© {new Date().getFullYear()} Družina roka</span></div>
   </footer>;
 }

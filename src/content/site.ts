@@ -52,7 +52,6 @@ export const site = {
       'Dokáže to práve vaša družina?',
     ],
     imageAlt: 'Grafika ročníka 2026: postava vchádza do obrovských hodín uprostred búrlivej krajiny',
-    sourceNote: 'Príbeh prevzatý z pôvodnej stránky ročníka 2026',
   },
   cta: {
     eyebrow: 'Držte spolu',
@@ -61,7 +60,6 @@ export const site = {
   },
   rulesNotice: 'Text vychádza z pôvodného projektu pre rok 2026. Organizátori musia potvrdiť pravidlá a presné termíny nového ročníka pred zverejnením.',
   scheduleNotice: 'Ukážkové termíny z ročníka 2026 · čakajú na potvrdenie',
-  notice: 'Pracovná verzia webu. Grafika a dátumy pochádzajú z podkladov ročníka 2026; nové termíny a pravidlá potvrdia organizátori.',
   registrationStatus: 'Informácie o prihlasovaní budú doplnené organizátormi.',
   email: 'druzinaroka@skauting.sk',
   instagram: 'https://www.instagram.com/druzinaroka',

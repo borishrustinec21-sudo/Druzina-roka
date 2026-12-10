@@ -37,7 +37,7 @@ export default function Home() {
     </section>
 
     <section className="theme-section">
-      <div className="theme-copy"><div className="eyebrow"><span className="eyebrow-line"/>TÉMA ROČNÍKA {site.edition}</div><h2>{site.story.title}</h2>{site.story.paragraphs.map(p => <p key={p}>{p}</p>)}<div className="theme-badge"><Map size={17} aria-hidden="true"/>{site.story.sourceNote}</div></div>
+      <div className="theme-copy"><div className="eyebrow"><span className="eyebrow-line"/>TÉMA ROČNÍKA {site.edition}</div><h2>{site.story.title}</h2>{site.story.paragraphs.map(p => <p key={p}>{p}</p>)}</div>
       <div className="theme-visual"><img src={site.images.secondaryHero} alt={site.story.imageAlt} loading="lazy"/><span className="theme-visual-caption">VIZUÁL ROČNÍKA {site.edition}</span></div>
     </section>
 
